@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leila Silva — VIP</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --deep: #111014;
+    --card: #16141a;
+    --border: #2a2630;
+    --gold: #c9a96e;
+    --gold-light: #e8c98a;
+    --text: #e8e4f0;
+    --muted: #7a7585;
+    --pink: #d4788a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212,120,138,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 10vw, 100px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 24px);
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--black);
+    border: none;
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 32px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto;
+    opacity: 0.4;
+  }
+
+  /* SECTION */
+  section {
+    padding: 100px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section-text {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 540px;
+    line-height: 1.9;
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin-top: 60px;
+  }
+
+  .card {
+    background: var(--card);
+    padding: 40px 32px;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* PRICING */
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 60px 48px;
+    text-align: center;
+    max-width: 460px;
+    margin: 60px auto 0;
+    position: relative;
+  }
+
+  .pricing-card::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 16px;
+    font-weight: 400;
+  }
+
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--gold);
+    margin: 24px 0 8px;
+  }
+
+  .price sup { font-size: 28px; vertical-align: top; margin-top: 16px; display: inline-block; }
+  .price-period { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+
+  .features {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left;
+  }
+
+  .features li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    gap: 12px;
+  }
+
+  .features li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* TELEGRAM CTA */
+  .tg-section {
+    text-align: center;
+    padding: 100px 24px;
+    background: var(--deep);
+  }
+
+  .tg-section .section-title { margin: 0 auto 16px; }
+  .tg-section .section-text { margin: 0 auto 40px; text-align: center; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .pricing-card { padding: 40px 24px; }
+    section { padding: 70px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tag">✦ Exclusive Access</div>
+  <h1>Leila <em>Silva</em></h1>
+  <p class="subtitle">Brazilian girl. Veterinarian. Your vibe.</p>
+  <p class="hero-desc">
+    26 y/o, loves the gym, spontaneous adventures, and giving real attention to the right people.
+    Join my private world — exclusive content, daily posts, and real connection.
+  </p>
+  <div class="cta-group">
+    <a href="https://t.me/LeilahS_bot" class="btn-primary">Join VIP — $15/mo</a>
+    <a href="#about" class="btn-secondary">Learn More</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">More than just content.<br>A real connection.</h2>
+  <p class="section-text">
+    I'm Leila — Brazilian, passionate about animals, fitness, and authentic moments.
+    My VIP group is a private space where I share what I don't post anywhere else.
+    Daily exclusives, personal replies, and access to me — the real version.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📸</div>
+      <h3>Daily Exclusives</h3>
+      <p>Photos and videos posted every single day, content you won't find on any public platform.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <h3>Real Interaction</h3>
+      <p>I actually read and reply. This is a real connection, not a one-way feed.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Private & Secure</h3>
+      <p>Exclusive Telegram group. Only verified members get in. Your privacy matters too.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="section-label" style="text-align:center">Membership</p>
+  <h2 class="section-title" style="text-align:center">Simple, honest pricing.</h2>
+
+  <div class="pricing-card">
+    <p style="color:var(--muted); font-size:13px; letter-spacing:2px; text-transform:uppercase">VIP Monthly</p>
+    <div class="price"><sup>$</sup>15</div>
+    <p class="price-period">per month · cancel anytime</p>
+
+    <ul class="features">
+      <li>Exclusive daily photos & videos</li>
+      <li>Personal replies & real interaction</li>
+      <li>GFE, video calls & customs → DM to arrange</li>
+      <li>Instant access via Telegram bot</li>
+      <li>Automatic renewal reminder</li>
+    </ul>
+
+    <a href="https://t.me/LeilahS_bot" class="btn-primary" style="width:100%; text-align:center; display:block">
+      Start Now on Telegram
+    </a>
+  </div>
+</section>
+
+<!-- TG CTA -->
+<div class="tg-section">
+  <p class="section-label">Ready?</p>
+  <h2 class="section-title">Your access is one tap away.</h2>
+  <p class="section-text">
+    Click below, choose your language, and you'll be inside the VIP group in minutes.
+    Payment is secure and automatic.
+  </p>
+  <a href="https://t.me/LeilahS_bot" class="btn-primary">Open Telegram Bot</a>
+</div>
+
+<footer>
+  <p>© 2026 Leila Silva · Private Members Only · All rights reserved</p>
+</footer>
+
+</body>
+</html>
